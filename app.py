@@ -843,7 +843,7 @@ def kunci_halaman(cur):
 # ------------------------------------------------------------------ Susun dashboard
 df_all = get_data()
 ada_data = not df_all.empty
-render_header()
+# render_header()
 
 HAL = render_nav()
 
