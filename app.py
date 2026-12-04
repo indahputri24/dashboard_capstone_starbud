@@ -52,6 +52,28 @@ HALAMAN = [
 NAMA_HAL = [h[0] for h in HALAMAN]
 LANGKAH = ["Pilih file", "Periksa", "Konfirmasi", "Hasil"]
 
+st.markdown(
+    """
+    <style>
+    /* Sembunyikan footer & badge "Built with Streamlit" */
+    footer,
+    [data-testid="stStatusWidget"],
+    .stDeployButton,
+    a[href*="streamlit.io"] {
+        display: none !important;
+    }
+
+    /* Sembunyikan tombol Fullscreen pada toolbar / pojok bawah */
+    button[title="View fullscreen"],
+    button[aria-label="View fullscreen"],
+    [data-testid="stElementToolbarButton"][title*="fullscreen" i],
+    [data-testid="StyledFullScreenButton"] {
+        display: none !important;
+    }
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
 
 def tgl_id(ts) -> str:
     return f"{ts.day} {NAMA_BULAN[ts.month]} {ts.year}"
