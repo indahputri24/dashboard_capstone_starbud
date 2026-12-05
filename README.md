@@ -43,23 +43,11 @@ Peran data dalam solusi ini:
 
 ## 2. Pertanyaan Bisnis
 
-> Sesuaikan daftar ini dengan pertanyaan yang benar-benar dipakai tim.
-
-1. Produk dan kategori apa yang memberi kontribusi omzet terbesar, dan produk mana yang terendah?
-2. Bagaimana tren omzet dari bulan ke bulan, dan apakah ada perbedaan antara minuman dan makanan?
-3. Hari dan jam berapa transaksi paling ramai? Apakah akhir pekan berbeda dari hari kerja?
-4. Bagaimana tren penjualan masing-masing produk dari waktu ke waktu?
-
-## 3. Data yang Digunakan
-
-| Dataset | Jenis | Fungsi | Keterangan |
-|---|---|---|---|
-| Data penjualan dummy Starbud | Dummy / sintetis | Bahan analisis dan dashboard | 17.004 baris, Januari sampai Oktober 2026. Dibuat sendiri oleh tim. Nama produk dan harga mengacu pada menu asli [dikonfirmasi pemilik: ya/belum]. |
-| Data stok dummy Starbud | Dummy / sintetis | Data pendukung simulasi stok bahan | 7.214 baris × 17 kolom. Seluruhnya simulasi. **Belum ditampilkan pada dashboard** dan tidak menjadi dasar analisis. |
-
-- Tautan dataset dan dokumentasi: [isi tautan folder `data/`]
-- Data primer (transaksi POS) belum tersedia karena izin akses dan format data belum dikonfirmasi, sehingga dipakai data dummy yang diberi label jelas.
-- Tidak ada data pribadi pelanggan di dalam dataset.
+- **Pertanyaan 1:** Sepuluh menu apa yang menyumbang omzet terbesar dan berapa persen kontribusinya terhadap total omzet selama Januari-Oktober 2026?
+- **Pertanyaan 2:** Kategori mana yang menyumbang omzet terbesar, dan bagaimana perbandingan omzet minuman vs makanan tiap bulan selama Januari-Oktober 2026?
+- **Pertanyaan 3:** Berapa selisih rata-rata omzet harian antara akhir pekan dan hari kerja, serta hari apa yang rata-rata omzetnya tertinggi, selama Januari-Oktober 2026?
+- **Pertanyaan 4:** Pada slot jam mana (pagi 06-10, siang 11-14, sore 15-17, malam 18-21) jumlah transaksi terbanyak, dan apakah berbeda antara hari kerja dan akhir pekan, selama Januari-Oktober 2026?
+- **Pertanyaan 5:** Sepuluh menu mana yang rata-rata dan simpangan baku unit terjualnya per hari paling tinggi selama Januari-Oktober 2026, sebagai dasar prioritas persiapan stok?
 
 ## 4. Kamus Data
 
@@ -80,11 +68,8 @@ Kolom pada tabel penjualan (satu baris = satu item pada satu transaksi):
 | `Is_Promo` | boolean | Apakah baris memakai promo (diskon 10%). |
 | `Metode_Pembayaran` | teks | Tunai, QRIS, dan sebagainya. |
 | `Tipe_Pesanan` | teks | Dine-in, takeaway, dan sebagainya. |
-| `Segmen_Pelanggan` | teks | Segmen pelanggan. Bernilai `Tidak Diketahui` bila kosong. |
 
 Kolom turunan yang dibuat saat analisis (`data_loader.py`): `Tahun`, `Bulan`, `Periode` (`YYYY-MM`), `Label_Bulan`, `Hari`, `Tipe_Hari` (Hari Kerja / Akhir Pekan), `Slot_Waktu` (Pagi 06-10, Siang 11-14, Sore 15-17, Malam 18-21), dan `Kelompok` (Makanan / Minuman).
-
-> Jumlah kolom pada berkas CSV dapat berbeda dari daftar di atas karena kolom opsional. [Sesuaikan dengan berkas `data/`.]
 
 ## 5. Tahapan Pengolahan Data (Data Wrangling)
 
@@ -103,7 +88,7 @@ Pembersihan dilakukan oleh `cleaning.py` dan dijalankan otomatis setiap kali CSV
 | Duplikat | Baris identik dihapus. Kunci `(ID_Transaksi, Nama_Produk, Varian)` yang sama dengan nilai berbeda: baris terakhir dipakai, sisanya dicatat sebagai ditolak. |
 | Galat fatal | Bila lebih dari separuh baris ditolak, atau tidak ada baris valid, file tidak disimpan. |
 
-Hasil pembersihan data dummy proyek ini: 17.587 baris mentah menjadi 17.004 baris. Rincian proses ada di notebook: [isi tautan notebook].
+Hasil pembersihan data dummy proyek ini: 17.587 baris mentah menjadi 17.004 baris. Rincian proses ada di notebook: (https://colab.research.google.com/drive/14iqs6Fv2khXvUCBY079Mhgd1t7vsXQoz?usp=sharing).
 
 ## 6. Analisis, Indikator Bisnis, dan Visualisasi
 
@@ -123,16 +108,6 @@ Perhitungan ada di `metrics.py` dan grafik di `charts.py` (Plotly). Omzet dihitu
 - Tren penjualan produk pilihan (harian, mingguan, bulanan)
 
 > Fungsi analisis permintaan menu (ABC-XYZ, simpangan baku unit) masih ada di `metrics.py` dan `charts.py` tetapi tidak dipanggil di dashboard final.
-
-## 7. Temuan dan Rekomendasi
-
-> Isi dengan temuan nyata dari dashboard. Jangan menulis angka yang belum dihitung. Karena data dummy, tulis sebagai hasil simulasi.
-
-| Temuan (simulasi) | Rekomendasi tindakan |
-|---|---|
-| [mis. produk X menyumbang Y% omzet] | [mis. pastikan ketersediaan bahan produk X] |
-| [mis. transaksi tertinggi pada slot jam Z] | [mis. siapkan stok dan tenaga pada slot tersebut] |
-| [mis. selisih omzet akhir pekan vs hari kerja] | [mis. jadwalkan promo pada hari yang lebih sepi] |
 
 ## 8. Fitur Dashboard
 
@@ -196,14 +171,6 @@ pip install -r requirements.txt
    ```bash
    python -m streamlit run app.py
    ```
-
-Jangan pernah mengunggah `secrets.toml` ke GitHub.
-
-## 12. Deploy
-
-Dashboard dideploy ke Streamlit Community Cloud (free tier): push ke GitHub tanpa `secrets.toml`, buat app dari `app.py`, lalu isi nilai yang sama pada **Settings → Secrets**. Jangan mengaktifkan "viewer authentication" bawaan Streamlit Cloud karena autentikasi memakai tiket dari website.
-
-Karena dashboard ditampilkan di dalam iframe pada website yang berbeda origin, unggah file dapat gagal bila browser memblokir cookie pihak ketiga. Bila memungkinkan, gunakan subdomain situs yang sama. Bila di-host sendiri, atur `Content-Security-Policy: frame-ancestors <alamat website>`.
 
 ## 13. Keamanan dan Akses Admin
 
