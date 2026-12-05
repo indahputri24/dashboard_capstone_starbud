@@ -1,4 +1,4 @@
-# Dashboard Analisis Produk Warkop Starbud
+# Dashboard Analisis Penjualand dan Produk Warkop Starbud
 
 Dashboard interaktif berbasis **Streamlit** untuk menganalisis penjualan produk Warkop Starbud. Dashboard ini bagian dari proyek Capstone ASAH 2026 (tim Starbud) dan terintegrasi ke dashboard admin website Starbud pada menu **Analisis Website**.
 
