@@ -729,7 +729,7 @@ def minta_rekomendasi_ai(konteks_teks: str, fokus: str, pertanyaan_tambahan: str
         f"Gunakan bahasa Indonesia yang jelas, sertakan angka pendukung dari data di atas, tanpa basa-basi pembuka."
     )
 
-    daftar_model = ["gemini-2.5-flash", "gemini-2.5-flash-lite"]
+    daftar_model = ["gemini-3.5-flash-lite", "gemini-2.5-flash-lite"]
     last_err = None
 
     for nama_model in daftar_model:
@@ -744,7 +744,10 @@ def minta_rekomendasi_ai(konteks_teks: str, fokus: str, pertanyaan_tambahan: str
             except ServerError as e:
                 last_err = e
                 time.sleep(jeda)
-            except ClientError:
+            except ClientError as e:
+                if getattr(e, "code", None) == 404 or "NOT_FOUND" in str(e):
+                    last_err = e
+                    break
                 raise
 
     if last_err is not None:
