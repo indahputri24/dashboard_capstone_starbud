@@ -812,7 +812,7 @@ def halaman_detail():
     kol = [
         "Tanggal", "Waktu", "ID_Transaksi", "Nama_Produk", "Kategori", "Varian", "Jumlah",
         "Harga_Satuan_Rp", "Subtotal_Rp", "Is_Promo", "Metode_Pembayaran", "Tipe_Pesanan",
-        "Segmen_Pelanggan", "Hari", "Slot_Waktu",
+        "Hari", "Slot_Waktu",
     ]
     kol = [c for c in kol if c in df.columns]
     tabel(
