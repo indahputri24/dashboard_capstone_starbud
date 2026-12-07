@@ -17,10 +17,12 @@ SKEMA = Path(__file__).with_name("supabase_schema.sql")
 UKURAN_CHUNK = 1000
 
 # kolom DataFrame (format dashboard) -> kolom tabel
-PETA = {"ID_Transaksi": "id_transaksi", "Tanggal": "tanggal", "Jam": "jam", "Waktu": "waktu",
-        "Nama_Produk": "nama_produk", "Kategori": "kategori", "Varian": "varian", "Jumlah": "jumlah",
-        "Harga_Satuan_Rp": "harga_satuan_rp", "Subtotal_Rp": "subtotal_rp", "Is_Promo": "is_promo",
-        "Metode_Pembayaran": "metode_pembayaran", "Tipe_Pesanan": "tipe_pesanan", "Segmen_Pelanggan": "segmen_pelanggan"}
+PETA = {
+    "ID_Transaksi": "id_transaksi", "Tanggal": "tanggal", "Jam": "jam", "Waktu": "waktu",
+    "Nama_Produk": "nama_produk", "Kategori": "kategori", "Varian": "varian", "Jumlah": "jumlah",
+    "Harga_Satuan_Rp": "harga_satuan_rp", "Subtotal_Rp": "subtotal_rp", "Is_Promo": "is_promo",
+    "Metode_Pembayaran": "metode_pembayaran", "Tipe_Pesanan": "tipe_pesanan",
+}
 KOLOM_NILAI = [c for c in KOLOM_FINAL if c not in KOLOM_KUNCI]     # kolom yang dibandingkan saat koreksi
 
 
@@ -126,8 +128,7 @@ def muat_transaksi(engine) -> pd.DataFrame:
             subtotal_rp::float8 AS "Subtotal_Rp",
             is_promo AS "Is_Promo",
             metode_pembayaran AS "Metode_Pembayaran",
-            tipe_pesanan AS "Tipe_Pesanan",
-            segmen_pelanggan AS "Segmen_Pelanggan"
+            tipe_pesanan AS "Tipe_Pesanan"
         FROM public.sb_transaksi
         ORDER BY tanggal, id_transaksi, id
     """
@@ -201,7 +202,7 @@ def _siapkan_baris(df: pd.DataFrame) -> list[dict]:
 
 def _beda(lama: dict, baru: dict) -> list[str]:
     hasil = []
-    for k in ("tanggal", "jam", "waktu", "kategori", "jumlah", "is_promo", "metode_pembayaran", "tipe_pesanan", "segmen_pelanggan"):
+    for k in ("tanggal", "jam", "waktu", "kategori", "jumlah", "is_promo", "metode_pembayaran", "tipe_pesanan"):
         a, b = lama[k], baru[k]
         if (a is None or (isinstance(a, float) and np.isnan(a))) and (b is None or (isinstance(b, float) and np.isnan(b))):
             continue
@@ -285,7 +286,7 @@ def simpan(engine, df: pd.DataFrame, lap: LaporanCleaning, nama_file: str, mode:
                                      "values (:t, :u, cast(:l as jsonb), cast(:b as jsonb))"),
                                 {"t": id_db, "u": uid, "l": _json_aman(lama), "b": _json_aman(baru)})
                 kol_upd = ("tanggal", "periode", "jam", "waktu", "kategori", "jumlah", "harga_satuan_rp", "subtotal_rp",
-                           "is_promo", "metode_pembayaran", "tipe_pesanan", "segmen_pelanggan")
+                           "is_promo", "metode_pembayaran", "tipe_pesanan")
                 upd = (t.update().where(t.c.id == bindparam("b_id"))
                        .values({**{c: bindparam(c) for c in kol_upd}, "upload_id": bindparam("b_up"),
                                 "diperbarui_pada": text("now()")}))
@@ -316,10 +317,12 @@ def _catat_gagal(engine, nama_file, mode, oleh, cs, lap, catatan):
 @lru_cache(maxsize=1)
 def _tabel_transaksi():
     from sqlalchemy import BigInteger, Boolean, Column, Date, DateTime, Integer, MetaData, Numeric, SmallInteger, Table, Text
-    return Table("sb_transaksi", MetaData(),
-                 Column("id", BigInteger, primary_key=True), Column("id_transaksi", Text), Column("tanggal", Date),
-                 Column("jam", SmallInteger), Column("waktu", Text), Column("nama_produk", Text), Column("kategori", Text),
-                 Column("varian", Text), Column("jumlah", Integer), Column("harga_satuan_rp", Numeric(14, 2)),
-                 Column("subtotal_rp", Numeric(14, 2)), Column("is_promo", Boolean), Column("metode_pembayaran", Text),
-                 Column("tipe_pesanan", Text), Column("segmen_pelanggan", Text), Column("periode", Text),
-                 Column("upload_id", BigInteger), Column("diperbarui_pada", DateTime(timezone=True)))
+    return Table(
+        "sb_transaksi", MetaData(),
+        Column("id", BigInteger, primary_key=True), Column("id_transaksi", Text), Column("tanggal", Date),
+        Column("jam", SmallInteger), Column("waktu", Text), Column("nama_produk", Text), Column("kategori", Text),
+        Column("varian", Text), Column("jumlah", Integer), Column("harga_satuan_rp", Numeric(14, 2)),
+        Column("subtotal_rp", Numeric(14, 2)), Column("is_promo", Boolean), Column("metode_pembayaran", Text),
+        Column("tipe_pesanan", Text), Column("periode", Text),
+        Column("upload_id", BigInteger), Column("diperbarui_pada", DateTime(timezone=True)),
+    )
