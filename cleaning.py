@@ -15,10 +15,10 @@ import pandas as pd
 
 KOLOM_WAJIB = ["ID_Transaksi", "Tanggal", "Jam", "Nama_Produk", "Kategori", "Jumlah",
                "Harga_Satuan_Rp", "Subtotal_Rp", "Metode_Pembayaran", "Tipe_Pesanan"]
-KOLOM_OPSIONAL = ["Waktu", "Varian", "Is_Promo", "Segmen_Pelanggan"]
+KOLOM_OPSIONAL = ["Waktu", "Varian", "Is_Promo"]
 KOLOM_KUNCI = ["ID_Transaksi", "Nama_Produk", "Varian"]
 KOLOM_FINAL = ["ID_Transaksi", "Tanggal", "Jam", "Waktu", "Nama_Produk", "Kategori", "Varian", "Jumlah",
-               "Harga_Satuan_Rp", "Subtotal_Rp", "Is_Promo", "Metode_Pembayaran", "Tipe_Pesanan", "Segmen_Pelanggan"]
+               "Harga_Satuan_Rp", "Subtotal_Rp", "Is_Promo", "Metode_Pembayaran", "Tipe_Pesanan"]
 PROMO_DISKON = 0.10          # sama dengan catatan promo 10% pada dashboard
 TIDAK_DIKETAHUI = "Tidak Diketahui"
 MAKS_BARIS_DITOLAK_TAMPIL = 500
@@ -255,7 +255,6 @@ def bersihkan(df_mentah: pd.DataFrame, referensi: dict | None = None) -> tuple[p
         kosong = df[c].isna()
         catat_perbaikan(f"{c.replace('_', ' ')} kosong diisi '{TIDAK_DIKETAHUI}'", kosong)
         df[c] = df[c].fillna(TIDAK_DIKETAHUI)
-    df["Segmen_Pelanggan"] = df["Segmen_Pelanggan"].fillna(TIDAK_DIKETAHUI)
     df["Varian"] = df["Varian"].fillna("")
     df["Is_Promo"] = promo
 
