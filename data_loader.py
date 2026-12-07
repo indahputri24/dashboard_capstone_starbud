@@ -53,8 +53,6 @@ def siapkan_penjualan(df: pd.DataFrame) -> pd.DataFrame:
         df["Is_Promo"] = df["Is_Promo"].astype(str).str.lower().isin(["true", "1"])
     else:
         df["Is_Promo"] = False
-    if "Segmen_Pelanggan" not in df.columns:
-        df["Segmen_Pelanggan"] = "Tidak Diketahui"
     dow = df["Tanggal"].dt.dayofweek
     df["Bulan_Ke"] = df["Tanggal"].dt.month
     df["Tahun"] = df["Tanggal"].dt.year
