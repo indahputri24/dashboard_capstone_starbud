@@ -66,7 +66,7 @@ CSS = """
 
 :root {
   --font: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
-  --ivory: #a8a29e; --espresso: #493326; --coffee: #35271F; --caramel: #B98255; --sage: #899487;
+  --ivory: #f7f3eb; --espresso: #493326; --coffee: #35271F; --caramel: #B98255; --sage: #899487;
   --white: #FFFCF7; --line: #E4D9CC; --line-strong: #D6C5B0; --muted: #88796B; --field: #FFFDF9;
   --r: 16px; --r-sm: 10px;
   --shadow: 0 1px 2px rgba(53,39,31,.05), 0 10px 26px rgba(53,39,31,.14);
