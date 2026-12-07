@@ -30,7 +30,7 @@ def buat_csv(tahun, bulan, n_trx=60, seed=1, kotor=False) -> pd.DataFrame:
             baris.append({"ID_Transaksi": f"TRX-{tahun}{bulan:02d}-{i:04d}", "Tanggal": tgl, "Waktu": f"{jam:02d}:15",
                           "Jam": str(jam), "Nama_Produk": nama, "Kategori": kat, "Varian": "", "Jumlah": str(jml),
                           "Harga_Satuan_Rp": str(harga), "Subtotal_Rp": str(int(sub)), "Is_Promo": str(promo),
-                          "Metode_Pembayaran": metode, "Tipe_Pesanan": tipe, "Segmen_Pelanggan": "Umum"})
+                          "Metode_Pembayaran": metode, "Tipe_Pesanan": tipe})
     df = pd.DataFrame(baris)
     if kotor:
         df = df.copy()
