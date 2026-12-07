@@ -728,11 +728,28 @@ def minta_rekomendasi_ai(konteks_teks: str, fokus: str, pertanyaan_tambahan: str
         f"Berikan rekomendasi strategis yang konkret, ringkas, dan dapat langsung dieksekusi terkait {fokus}. "
         f"Gunakan bahasa Indonesia yang jelas, sertakan angka pendukung dari data di atas, tanpa basa-basi pembuka."
     )
-    resp = client.models.generate_content(
-        model="gemini-3.8-flash",
-        contents=prompt,
-    )
-    return resp.text or "Tidak ada respons rekomendasi yang dihasilkan."
+
+    daftar_model = ["gemini-2.5-flash", "gemini-2.5-flash-lite"]
+    last_err = None
+
+    for nama_model in daftar_model:
+        for jeda in (1.0, 2.5):
+            try:
+                resp = client.models.generate_content(
+                    model=nama_model,
+                    contents=prompt,
+                )
+                if resp.text:
+                    return resp.text
+            except ServerError as e:
+                last_err = e
+                time.sleep(jeda)
+            except ClientError:
+                raise
+
+    if last_err is not None:
+        raise last_err
+    return "Tidak ada respons rekomendasi yang dihasilkan."
 
 def halaman_rekomendasi_ai():
     with card():
