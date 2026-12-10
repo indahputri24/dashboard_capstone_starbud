@@ -43,8 +43,8 @@ NAMA_BULAN_PANJANG = [
 JUDUL = "Dashboard Analitik"
 DESKRIPSI = ""
 HALAMAN = [
-    ("Analisis Penjualan", ":material/monitoring:"),
     ("Analisis Produk", ":material/local_cafe:"),
+    ("Analisis Penjualan", ":material/monitoring:"),
     ("Rekomendasi AI", ":material/auto_awesome:"),
     ("Detail Data", ":material/table_rows:"),
     ("Unggah Data", ":material/upload_file:"),
